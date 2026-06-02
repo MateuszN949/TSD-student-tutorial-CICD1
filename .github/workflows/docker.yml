@@ -29,7 +29,7 @@ jobs:
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: # TODO: Pass the exact same tag you just generated above!
+          image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/tsd-tutorial:yourname-${{ env.SHORT_SHA }} # TODO: Pass the exact same tag you just generated above!
           format: 'table'
           exit-code: '0' # The base image has some known CVEs. That's why we do not want to fail the pipeline - just paste the info in a table.
           # TODO: Check Trivy docs to configure 'vuln-type' and set 'severity' to 'CRITICAL,HIGH'
