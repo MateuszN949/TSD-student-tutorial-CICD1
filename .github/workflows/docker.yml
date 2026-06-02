@@ -3,6 +3,7 @@ on: [push]
 
 jobs:
   push-test:
+    runs-on: ubuntu-latest
     steps:
       - name: Check out code
         uses: actions/checkout@v4 # Use the same checkout action as in Task 1
