@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - package-ecosystem: "pip" # TODO: What is the ecosystem name for Python pip?
+    directory: "/" # TODO: Where are your requirements files located? (usually "/")
+    schedule:
+      interval: "weekly" # TODO: Set this to weekly
