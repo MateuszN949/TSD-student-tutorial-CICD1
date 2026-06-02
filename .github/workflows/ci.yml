@@ -1,0 +1,26 @@
+name: CI Pipeline
+on: [pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4 # TODO: Find the standard checkout action (v4)
+
+      - name: Set up Python
+        uses: actions/setup-python@v5 # TODO: Find the standard setup-python action (v5)
+        with:
+          python-version: '3.10' # TODO: Specify python-version (e.g., '3.10') and enable pip caching
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run Formatting Check
+        run: black --check # TODO: Write the command to run black in check mode
+
+      - name: Run Linter
+        run: ruff check . # TODO: Write the command to run ruff
+
+      - name: Run Tests
+        run: pytest # TODO: Write the command to run pytest
