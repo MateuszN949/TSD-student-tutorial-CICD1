@@ -40,4 +40,4 @@ jobs:
         with:
           context: .
           push: true # Now we actually push it!
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/tsd-tutorial:yourname-${{ env.SHORT_SHA }}# TODO: Pass the exact same tag again
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/tsd-tutorial:yourname-${{ env.SHORT_SHA }} # TODO: Pass the exact same tag again
