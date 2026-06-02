@@ -24,3 +24,23 @@ jobs:
 
       - name: Run Tests
         run: pytest # TODO: Write the command to run pytest
+  
+  pr-comment:
+    needs: build-and-test # TODO: Which job must finish successfully before this runs?
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write # Required to post a comment
+    steps:
+      - name: Comment on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue_number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'Posted'
+            })
+            // TODO: Use github.rest.issues.createComment to post a message.
+            // You will need to pass an object with: issue_number, owner, repo, and body.
+            // Check out the actions/github-script docs for an exact example!
