@@ -159,7 +159,8 @@ Create a GitHub Actions workflow that works like a **delivery pipeline**:
 
 1) **Build** the Docker image from this repository  
 2) **Scan** the image with a **non-GitHub** container security scanner (Trivy)  
-3) **Push** the image to **Docker Hub** 4) Authenticate using **GitHub Secrets** (no credentials in code)
+3) **Push** the image to **Docker Hub**
+4) Authenticate using **GitHub Secrets** (no credentials in code)
 
 ---
 
