@@ -17,7 +17,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Run Formatting Check
-        run: black --check code # TODO: Write the command to run black in check mode
+        run: black --check . # TODO: Write the command to run black in check mode
 
       - name: Run Linter
         run: ruff check . # TODO: Write the command to run ruff
